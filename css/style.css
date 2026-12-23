@@ -20,7 +20,7 @@
   --radius-sm: 12px;
   --shadow-sm: 0 2px 10px rgba(30, 6, 48, .06);
   --shadow: 0 18px 50px -18px rgba(30, 6, 48, .35);
-  --serif: "Playfair Display", Georgia, serif;
+  --serif: "Poppins", system-ui, -apple-system, Segoe UI, sans-serif;  /* one font site-wide */
   --sans: "Poppins", system-ui, -apple-system, Segoe UI, sans-serif;
   --nav-h: 72px;
 }
@@ -633,3 +633,109 @@ p { margin: 0 0 1rem; }
 .f-credit { flex-basis: 100%; margin: .4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); text-align: center; font-size: .75rem; color: rgba(255,255,255,.45); }
 .f-credit a { color: rgba(241,207,126,.8); text-decoration: none; }
 .f-credit a:hover { color: var(--gold-300); text-decoration: underline; }
+
+/* Maghi band now sits between About (cream) and Visit (dark): use a light gold variant */
+.maghi { color: var(--plum-900); background: radial-gradient(ellipse at top, #fff6e0, var(--gold-100) 70%); }
+.maghi::before { opacity: .12; background: repeating-conic-gradient(from 0deg, var(--gold-500) 0 3deg, transparent 3deg 12deg); }
+.maghi .eyebrow.light { color: var(--saffron); }
+.maghi blockquote { color: var(--plum-800); }
+.maghi blockquote em { color: var(--saffron); }
+
+/* =========================================================
+   Watch & follow – no section background, open editorial layout
+   ========================================================= */
+.watch { background: transparent; }
+.w-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.w-src { display: inline-flex; align-items: center; gap: .5rem; margin: 0; font-size: .9rem; color: var(--muted); }
+.w-src b { color: var(--plum-900); font-weight: 600; }
+.yt-dot { width: 26px; height: 18px; border-radius: 6px; background: #ff0033; position: relative; }
+.yt-dot::after { content: ""; position: absolute; left: 10px; top: 5px; border-style: solid; border-width: 4px 0 4px 7px; border-color: transparent transparent transparent #fff; }
+.ig-dot { width: 20px; height: 20px; border-radius: 6px; background: radial-gradient(circle at 30% 110%, #fdd56f, #f2762e 30%, #d6246e 60%, #8a3ab9); }
+.w-sub { padding: .55rem 1.3rem; border-radius: 999px; background: #ff0033; color: #fff; font: 600 .85rem var(--sans); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.w-sub:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -8px rgba(255,0,51,.7); }
+
+.w-videos { display: grid; grid-template-columns: 3.2fr 1fr 1fr; gap: 1.2rem; align-items: start; }
+.w-item { margin: 0; min-width: 0; }
+.w-thumb { position: relative; display: block; overflow: hidden; border-radius: 20px; background: #000;
+  box-shadow: 0 0 0 1px rgba(217,164,65,.35), 0 24px 50px -24px rgba(30,6,48,.55); transition: transform .35s, box-shadow .35s; }
+.w-thumb:hover { transform: translateY(-4px); box-shadow: 0 0 0 2px var(--gold-500), 0 30px 60px -24px rgba(30,6,48,.6); }
+.w-feature .w-thumb { aspect-ratio: 16 / 9; }
+.w-short .w-thumb { aspect-ratio: 9 / 16; }
+.w-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s, filter .4s; }
+.w-thumb:hover img { transform: scale(1.05); filter: brightness(.88); }
+.w-thumb iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+.w-badge { position: absolute; z-index: 2; top: .7rem; left: .7rem; padding: .2rem .55rem; border-radius: 6px; background: #ff0033; color: #fff; font: 600 .66rem var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.w-item figcaption { margin-top: .75rem; font: 700 1.05rem/1.3 var(--serif); color: var(--plum-900); }
+.w-feature figcaption { font-size: 1.3rem; }
+.w-item figcaption small { display: block; font: 600 .68rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--saffron); margin-bottom: .2rem; }
+
+.w-ig { display: grid; grid-template-columns: auto 1fr; gap: 1.8rem; align-items: center; margin-top: 3rem; padding: 1.4rem; border-radius: 26px; position: relative;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #fdd56f, #f2762e 30%, #d6246e 65%, #8a3ab9) border-box; border: 2px solid transparent;
+  box-shadow: 0 24px 50px -28px rgba(214,36,110,.45); }
+.w-ig-info { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; align-items: center; }
+.w-ig-info .ig-ring img { width: 64px; height: 64px; }
+.w-handle { display: block; font: 700 1.15rem var(--serif); color: var(--plum-900); margin: .15rem 0 .1rem; }
+.w-stats { margin: 0; font-size: .85rem; color: var(--muted); }
+.w-stats b { color: var(--plum-900); }
+.w-stats i { font-style: normal; margin: 0 .3rem; }
+.w-ig .ig-follow { grid-column: 1 / -1; margin-top: .8rem; padding: .75rem 1.4rem; }
+.w-ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.w-ig-grid a { aspect-ratio: 1; overflow: hidden; border-radius: 12px; }
+.w-ig-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, filter .3s; }
+.w-ig-grid a:hover img { transform: scale(1.08); filter: brightness(.85); }
+
+@media (max-width: 1000px) {
+  .w-ig { grid-template-columns: 1fr; }
+  .w-ig-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 760px) {
+  .w-videos { grid-template-columns: 1fr 1fr; }
+  .w-feature { grid-column: 1 / -1; }
+  .w-bar { flex-wrap: wrap; }
+  .w-src { font-size: .82rem; }
+}
+
+/* ---- Single font (Poppins) tuning ---- */
+h1, h2, h3 { letter-spacing: -.025em; }
+h2 { font-weight: 700; }
+.hero-d h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+h1 em, h2 em { font-weight: 700; }
+.w-item figcaption, .w-handle { letter-spacing: -.01em; }
+@media (max-width: 520px) {
+  .brand, .brand span { font-size: .88rem; white-space: nowrap; }
+  .w-bar { flex-wrap: nowrap; }
+  .w-src .w-at { display: none; }
+}
+.w-ig-info .ig-ring { width: 72px; height: 72px; aspect-ratio: 1; flex-shrink: 0; display: grid; place-items: center; }
+.w-ig-info .ig-ring img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 520px) { .w-handle { font-size: 1rem; word-break: break-all; } .w-ig-info { column-gap: .8rem; } }
+
+/* Gallery: soft fade at the bottom into the cream page background */
+.gallery-sec { padding-bottom: clamp(9rem, 16vw, 13rem); }
+.gallery-sec::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(8rem, 14vw, 12rem); z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(253,249,243,0) 0%, rgba(253,249,243,.35) 40%, rgba(253,249,243,.85) 75%, var(--cream) 100%); }
+
+/* Gallery: matching soft fade at the top, out of the cream page background */
+.gallery-sec { padding-top: clamp(9rem, 16vw, 13rem);
+  background:
+    linear-gradient(to bottom, var(--cream) 0, rgba(253,249,243,.85) clamp(2rem, 3.5vw, 3rem), rgba(253,249,243,.35) clamp(4.5rem, 8vw, 7rem), rgba(253,249,243,0) clamp(8rem, 14vw, 12rem)),
+    radial-gradient(ellipse at 50% 0%, var(--plum-700) 0%, var(--plum-900) 55%, var(--ink-900) 100%); }
+/* keep the gold light-rays off the faded edges */
+.gallery-sec::before { -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 42%, #000 58%, transparent 70%); mask-image: linear-gradient(to bottom, transparent 30%, #000 42%, #000 58%, transparent 70%); }
+
+/* =========================================================
+   Soft blends: Come for darshan (6) and Stay connected (7)
+   ========================================================= */
+/* 6 – fade in from the light-gold Maghi band above, fade out to cream below */
+.visit-sec { padding-top: clamp(9rem, 16vw, 13rem); padding-bottom: clamp(9rem, 16vw, 13rem);
+  background:
+    linear-gradient(to bottom, var(--gold-100) 0, rgba(251,240,212,.85) clamp(2rem,3.5vw,3rem), rgba(251,240,212,.35) clamp(4.5rem,8vw,7rem), rgba(251,240,212,0) clamp(8rem,14vw,12rem)),
+    linear-gradient(to top, var(--cream) 0, rgba(253,249,243,.85) clamp(2rem,3.5vw,3rem), rgba(253,249,243,.35) clamp(4.5rem,8vw,7rem), rgba(253,249,243,0) clamp(8rem,14vw,12rem)),
+    radial-gradient(ellipse at 15% 30%, rgba(123,47,176,.55), transparent 55%),
+    radial-gradient(ellipse at 90% 75%, rgba(242,118,46,.18), transparent 50%),
+    var(--plum-900); }
+
+/* 7 – cream (continues from the fade above), then melts into the dark footer */
+.follow-sec { background: linear-gradient(to bottom, var(--cream) 0, var(--cream) 45%, #e9dcea 70%, #6b4a7c 88%, var(--ink-900) 100%);
+  padding-bottom: clamp(9rem, 16vw, 13rem); }
+.footer { border-top: 0; }

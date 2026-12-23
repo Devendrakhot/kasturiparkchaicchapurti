@@ -254,7 +254,7 @@
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
   }, { threshold: .12 });
-  document.querySelectorAll(".section-head, .about-media, .about-text, .maghi-inner, .day, .spotlight, .panel, .addr-card, .v-tiles li, .v-map, .social")
+  document.querySelectorAll(".section-head, .about-media, .about-text, .maghi-inner, .day, .spotlight, .w-item, .w-ig, .addr-card, .v-tiles li, .v-map, .social")
     .forEach(el => { el.classList.add("reveal"); io.observe(el); });
 
   $("year").textContent = Math.max(2027, new Date().getFullYear());
