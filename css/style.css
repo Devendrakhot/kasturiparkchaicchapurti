@@ -854,3 +854,24 @@ body.intro-on { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .lz-logo { transition: none; } .lz-logo::before, .lz-logo::after { animation: none; } }
 /* Navbar name: one weight, not bold */
 .brand span:not(.brand-logo), .brand span:not(.brand-logo) b { font-weight: 500; }
+
+/* Responsive pass: minimum readable label sizes */
+.hd-bar .nums small, #countdown small { font-size: max(.68rem, 11px); }
+.w-badge { font-size: max(.7rem, 11px); }
+
+/* Responsive pass: social cards stay side by side on tablets/laptops, stack only on phones */
+@media (max-width: 1024px) { .socials { grid-template-columns: repeat(3, 1fr); max-width: none; } }
+@media (max-width: 860px)  { .socials { grid-template-columns: 1fr; max-width: 520px; } }
+@media (max-width: 1024px) and (min-width: 861px) { .social { padding: 1.1rem; column-gap: .7rem; } }
+
+/* Responsive pass: navbar between tablet and wide desktop */
+.brand span:not(.brand-logo), .nav-cta { white-space: nowrap; }
+@media (max-width: 1240px) and (min-width: 901px) {
+  .nav nav { gap: 1.2rem; }
+  .nav nav a { font-size: .86rem; }
+  .brand, .brand span { font-size: .95rem; }
+}
+@media (max-width: 1100px) and (min-width: 901px) {
+  .nav-cta { display: none; }           /* "Follow us" is also in the Watch & Stay connected sections */
+  .nav-live { margin-right: 0; }
+}
