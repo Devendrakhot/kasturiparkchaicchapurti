@@ -710,36 +710,6 @@ h1 em, h2 em { font-weight: 700; }
 .w-ig-info .ig-ring img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
 @media (max-width: 520px) { .w-handle { font-size: 1rem; word-break: break-all; } .w-ig-info { column-gap: .8rem; } }
 
-/* Gallery: soft fade at the bottom into the cream page background */
-.gallery-sec { padding-bottom: clamp(9rem, 16vw, 13rem); }
-.gallery-sec::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: clamp(8rem, 14vw, 12rem); z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(253,249,243,0) 0%, rgba(253,249,243,.35) 40%, rgba(253,249,243,.85) 75%, var(--cream) 100%); }
-
-/* Gallery: matching soft fade at the top, out of the cream page background */
-.gallery-sec { padding-top: clamp(9rem, 16vw, 13rem);
-  background:
-    linear-gradient(to bottom, var(--cream) 0, rgba(253,249,243,.85) clamp(2rem, 3.5vw, 3rem), rgba(253,249,243,.35) clamp(4.5rem, 8vw, 7rem), rgba(253,249,243,0) clamp(8rem, 14vw, 12rem)),
-    radial-gradient(ellipse at 50% 0%, var(--plum-700) 0%, var(--plum-900) 55%, var(--ink-900) 100%); }
-/* keep the gold light-rays off the faded edges */
-.gallery-sec::before { -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 42%, #000 58%, transparent 70%); mask-image: linear-gradient(to bottom, transparent 30%, #000 42%, #000 58%, transparent 70%); }
-
-/* =========================================================
-   Soft blends: Come for darshan (6) and Stay connected (7)
-   ========================================================= */
-/* 6 – fade in from the light-gold Maghi band above, fade out to cream below */
-.visit-sec { padding-top: clamp(9rem, 16vw, 13rem); padding-bottom: clamp(9rem, 16vw, 13rem);
-  background:
-    linear-gradient(to bottom, var(--gold-100) 0, rgba(251,240,212,.85) clamp(2rem,3.5vw,3rem), rgba(251,240,212,.35) clamp(4.5rem,8vw,7rem), rgba(251,240,212,0) clamp(8rem,14vw,12rem)),
-    linear-gradient(to top, var(--cream) 0, rgba(253,249,243,.85) clamp(2rem,3.5vw,3rem), rgba(253,249,243,.35) clamp(4.5rem,8vw,7rem), rgba(253,249,243,0) clamp(8rem,14vw,12rem)),
-    radial-gradient(ellipse at 15% 30%, rgba(123,47,176,.55), transparent 55%),
-    radial-gradient(ellipse at 90% 75%, rgba(242,118,46,.18), transparent 50%),
-    var(--plum-900); }
-
-/* 7 – cream (continues from the fade above), then melts into the dark footer */
-.follow-sec { background: linear-gradient(to bottom, var(--cream) 0, var(--cream) 45%, #e9dcea 70%, #6b4a7c 88%, var(--ink-900) 100%);
-  padding-bottom: clamp(9rem, 16vw, 13rem); }
-.footer { border-top: 0; }
-
 /* One colour per heading / name: the highlighted word keeps its italic style but uses the same colour */
 h1 em, h2 em, .hero h1 em, .shimmer { color: inherit; background: none; -webkit-text-fill-color: currentColor; animation: none; }
 .brand b { color: inherit; }
