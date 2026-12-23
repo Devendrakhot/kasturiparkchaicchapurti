@@ -1,0 +1,8 @@
+# Design-comparison preview, not part of the live site
+banners.html
+# Unused high-res source logo (site uses assets/img/logo.jpg)
+assets/img/logo-hd.png
+# OS / editor junk
+Thumbs.db
+.DS_Store
+.vscode/
