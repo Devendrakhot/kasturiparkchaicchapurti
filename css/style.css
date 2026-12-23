@@ -875,3 +875,32 @@ body.intro-on { overflow: hidden; }
   .nav-cta { display: none; }           /* "Follow us" is also in the Watch & Stay connected sections */
   .nav-live { margin-right: 0; }
 }
+
+/* =========================================================
+   Mobile pass (phones) – start to end
+   ========================================================= */
+@media (max-width: 900px) {
+  /* Banner: photos shorter so the name shows on the first screen; same side margins as the text */
+  .hero-d .hd-mosaic { height: 52svh; min-height: 300px; padding: calc(var(--nav-h) + 8px) 1.25rem 0; }
+  .hero-d .hd-text { padding-top: 1.8rem; }
+}
+@media (max-width: 600px) {
+  /* Instagram strip: handle on one line */
+  .w-ig { padding: 1.1rem; gap: 1.2rem; }
+  .w-ig-info .ig-ring { width: 56px; height: 56px; }
+  .w-ig-info .ig-ring img { width: 50px; height: 50px; }
+  .w-handle { font-size: .92rem; word-break: normal; overflow-wrap: anywhere; }
+
+  /* About: keep the "15 years" badge inside the screen */
+  .am-badge { left: .5rem; bottom: 1rem; padding: .7rem 1rem; }
+  .am-badge b { font-size: 2rem; }
+
+  /* Address: let lines flow naturally instead of fixed line breaks */
+  .addr-card address br { display: none; }
+  .addr-card address b { display: block; }
+
+  /* Section spacing a little tighter on phones */
+  .section { padding-block: 4.5rem; }
+  .section-head { margin-bottom: 2.2rem; }
+}
+@media (max-width: 380px) { .w-handle { font-size: .8rem; } .w-ig-info { column-gap: .6rem; } }
