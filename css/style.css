@@ -938,3 +938,13 @@ html[lang="mr"] h2, html[lang="mr"] h3 { line-height: 1.35; }
 html[lang="mr"] .eyebrow, html[lang="mr"] .day-tag, html[lang="mr"] .addr-label, html[lang="mr"] .w-item figcaption small,
 html[lang="mr"] .hd-lbl, html[lang="mr"] .intro-text, html[lang="mr"] .lz-name { text-transform: none; font-size: .9em; }
 html[lang="mr"] .nums small { text-transform: none; }
+
+/* Modak icon (assets/icons/modak.svg) */
+.modak { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -.28em; margin-right: .35em;
+  background: url("../assets/icons/modak.svg") center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.t-label { display: inline-flex; align-items: center; }
+/* Moving strip under the banner: dark purple modak so it shows on the gold background */
+.marquee i.modak { width: 1.7rem; height: 1.7rem; margin: 0; opacity: 1; vertical-align: middle;
+  background-image: url("../assets/icons/modak-dark.svg"); filter: drop-shadow(0 1px 1px rgba(255,255,255,.35)); }
+/* Moving strip: small dot bullets between phrases */
+.marquee i.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--plum-800); opacity: .75; vertical-align: middle; }

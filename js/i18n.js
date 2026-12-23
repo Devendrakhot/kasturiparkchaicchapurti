@@ -34,7 +34,7 @@
   "<i>📍</i> Kasturi Park, Bhayandar East <small>↗</small>": "<i>📍</i> कस्तुरी पार्क, भाईंदर पूर्व <small>↗</small>",
   "View programme": "कार्यक्रम पहा",
   "See 2026 gallery": "2026 ची गॅलरी पहा",
-  "✦ Icchapurti 2026": "✦ इच्छापूर्ती 2026",
+  "Icchapurti 2026": "इच्छापूर्ती 2026",
   "10 – 11 February 2027": "10 – 11 फेब्रुवारी 2027",
   "Kasturi Park · Bhayandar East": "कस्तुरी पार्क · भाईंदर पूर्व",
   "15th Year of Celebration": "उत्सवाचे 15 वे वर्ष",
