@@ -833,3 +833,24 @@ body.intro-on { overflow: hidden; }
 @media (max-width: 760px) { .live-info { grid-template-columns: 1fr; } }
 .live-hero .back-home { display: table; margin: 0 auto 1.4rem; }
 .live-hero .eyebrow { margin-top: 0; }
+
+/* =========================================================
+   Logo zoom (click the navbar logo)
+   ========================================================= */
+.logo-zoom { position: fixed; inset: 0; z-index: 900; display: grid; place-content: center; justify-items: center; gap: 1.6rem;
+  background: rgba(20,3,31,.88); backdrop-filter: blur(10px); cursor: zoom-out;
+  opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.logo-zoom.open { opacity: 1; visibility: visible; }
+.lz-logo { position: relative; width: min(70vmin, 460px); aspect-ratio: 1; transform: scale(.3); transition: transform .5s cubic-bezier(.2,.9,.3,1.15); }
+.logo-zoom.open .lz-logo { transform: scale(1); }
+.lz-logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 4px var(--gold-500), 0 0 90px rgba(241,207,126,.45); }
+.lz-logo::before { content: ""; position: absolute; inset: -16px; border-radius: 50%; border: 3px solid transparent;
+  border-top-color: var(--gold-300); border-right-color: var(--gold-500); animation: intro-ring 1.6s linear infinite; }
+.lz-logo::after { content: ""; position: absolute; inset: -32px; border-radius: 50%; border: 2px dashed rgba(241,207,126,.4); animation: intro-ring 10s linear infinite reverse; }
+.lz-name { margin: 0; color: var(--gold-300); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; font-size: clamp(.72rem, 2vw, .9rem); text-align: center; padding: 0 1rem; }
+.lz-close { position: absolute; top: 1.2rem; right: 1.2rem; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer;
+  background: rgba(255,255,255,.12); color: #fff; font-size: 1.1rem; }
+.lz-close:hover { background: rgba(255,255,255,.22); }
+@media (prefers-reduced-motion: reduce) { .lz-logo { transition: none; } .lz-logo::before, .lz-logo::after { animation: none; } }
+/* Navbar name: one weight, not bold */
+.brand span:not(.brand-logo), .brand span:not(.brand-logo) b { font-weight: 500; }
