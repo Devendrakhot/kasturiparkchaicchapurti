@@ -904,3 +904,37 @@ body.intro-on { overflow: hidden; }
   .section-head { margin-bottom: 2.2rem; }
 }
 @media (max-width: 380px) { .w-handle { font-size: .8rem; } .w-ig-info { column-gap: .6rem; } }
+/* Navbar logo must never be clipped (the text rules above also matched the logo's span) */
+.brand .brand-logo { overflow: visible; text-overflow: clip; border-radius: 50%; }
+.brand .brand-logo img { border-radius: 50%; object-fit: cover; }
+@media (max-width: 360px) {
+  .nav-inner { gap: .4rem; }
+  .brand { gap: .55rem; min-width: 0; flex: 1 1 auto; }
+  .brand span:not(.brand-logo) { font-size: .68rem; }
+  .brand span:not(.brand-logo) b { font-size: .78rem; }
+  .nav-live { padding: .35rem .55rem; font-size: .66rem; letter-spacing: .04em; gap: .3rem; margin-right: .3rem; }
+  .nav-toggle { width: 40px; height: 40px; }
+  .nav-toggle span { left: 10px; right: 10px; }
+}
+/* Never let the name squeeze under the LIVE button */
+@media (max-width: 600px) { .brand { flex: none; } }
+@media (max-width: 360px) { .nav-inner { padding-inline: 12px; } .brand-logo, .brand-logo img { width: 32px; height: 32px; } }
+@media (max-width: 600px) { .nav-inner { gap: .5rem; } .nav-live { margin-right: 0; } }
+
+/* =========================================================
+   Language switch (Marathi default / English) + Marathi typography
+   ========================================================= */
+.lang-btn { padding: .35rem .9rem; border-radius: 999px; border: 1px solid rgba(241,207,126,.6); background: transparent;
+  color: var(--gold-300); font: 600 .82rem var(--sans); cursor: pointer; transition: background .2s, color .2s; white-space: nowrap; }
+.lang-btn:hover { background: var(--gold-300); color: var(--plum-900); }
+@media (max-width: 900px) {
+  .nav nav .lang-btn { align-self: flex-start; margin: .9rem 0 .2rem; padding: .55rem 1.2rem; font-size: .95rem; }
+}
+
+/* Devanagari: no letter-spacing (it breaks conjuncts) and a little more line height for matras */
+html[lang="mr"] * { letter-spacing: 0 !important; }
+html[lang="mr"] h1 { line-height: 1.3 !important; }
+html[lang="mr"] h2, html[lang="mr"] h3 { line-height: 1.35; }
+html[lang="mr"] .eyebrow, html[lang="mr"] .day-tag, html[lang="mr"] .addr-label, html[lang="mr"] .w-item figcaption small,
+html[lang="mr"] .hd-lbl, html[lang="mr"] .intro-text, html[lang="mr"] .lz-name { text-transform: none; font-size: .9em; }
+html[lang="mr"] .nums small { text-transform: none; }

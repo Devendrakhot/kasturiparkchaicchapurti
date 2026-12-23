@@ -23,6 +23,7 @@
   const UTSAV_START = new Date("2027-02-10T06:00:00+05:30");
 
   const $ = id => document.getElementById(id);
+  const tr = s => (window.I18N ? window.I18N.tr(s) : s);   // Marathi/English (js/i18n.js)
   const pad = n => String(n).padStart(2, "0");
 
   /* ---------- Nav: solid on scroll, mobile toggle, active link ---------- */
@@ -103,7 +104,7 @@
    */
   function festivalMessage(now, start) {
     if (now < start) return null;
-    return "Ganpati Bappa Morya! 🙏 Darshan is open";
+    return tr("Ganpati Bappa Morya! 🙏 Darshan is open");
   }
 
   const countdown = $("countdown");
@@ -166,7 +167,7 @@
     slide = (i + slides.length) % slides.length;
     slides.forEach((s, k) => s.classList.toggle("on", k === slide));
     $("sl-cur").textContent = pad(slide + 1);
-    $("sl-cap").textContent = spot[slide].caption || "";
+    $("sl-cap").textContent = tr(spot[slide].caption || "");
     bar.classList.remove("run");
     void bar.offsetWidth;             // restart the progress animation
     if (playing) bar.classList.add("run");
@@ -214,6 +215,10 @@
   fillReel($("reel-a"), photos.slice(0, half));
   fillReel($("reel-b"), photos.slice(half));
 
+  document.addEventListener("langchange", () => {
+    if (spot.length) $("sl-cap").textContent = tr(spot[slide].caption || "");
+  });
+
   /* ---------- Lightbox ---------- */
   const lb = $("lightbox");
   let current = 0;
@@ -221,9 +226,10 @@
     const p = visible[current];
     $("lb-img").src = p.src;
     $("lb-img").alt = p.caption || "";
-    $("lb-cap").textContent = p.caption || "";
+    $("lb-cap").textContent = tr(p.caption || "");
   }
   function openLightbox(i) { current = i; showLb(); lb.showModal(); }
+  document.addEventListener("langchange", () => { if (lb.open) showLb(); });
   const step = d => { current = (current + d + visible.length) % visible.length; showLb(); };
   lb.querySelector(".lb-close").addEventListener("click", () => lb.close());
   lb.querySelector(".lb-prev").addEventListener("click", () => step(-1));
@@ -263,9 +269,9 @@
     } catch {
       const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
     }
-    copyBtn.textContent = "✓ Address copied";
+    copyBtn.textContent = tr("✓ Address copied");
     copyBtn.classList.add("done");
-    setTimeout(() => { copyBtn.textContent = "⧉ Copy address"; copyBtn.classList.remove("done"); }, 2500);
+    setTimeout(() => { copyBtn.textContent = tr("⧉ Copy address"); copyBtn.classList.remove("done"); }, 2500);
   });
 
   /* ---------- Reveal on scroll ---------- */
