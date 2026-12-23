@@ -630,3 +630,6 @@ p { margin: 0 0 1rem; }
   .addr-actions .btn { flex: 1 1 100%; }
   .map-chip { font-size: .78rem; padding: .55rem .9rem; }
 }
+.f-credit { flex-basis: 100%; margin: .4rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,.08); text-align: center; font-size: .75rem; color: rgba(255,255,255,.45); }
+.f-credit a { color: rgba(241,207,126,.8); text-decoration: none; }
+.f-credit a:hover { color: var(--gold-300); text-decoration: underline; }
