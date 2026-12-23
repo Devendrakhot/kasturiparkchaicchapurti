@@ -1,3 +1,21 @@
+{ // intro (own block scope)
+  /* ---------- Intro: logo spins, then the site starts ---------- */
+  const intro = document.getElementById("intro");
+  if (intro) {
+    document.body.classList.add("intro-on");
+    const started = Date.now();
+    const finish = () => {
+      const wait = Math.max(0, 2000 - (Date.now() - started));   // show the spin at least ~2s
+      setTimeout(() => {
+        intro.classList.add("done");
+        document.body.classList.remove("intro-on");
+        setTimeout(() => intro.remove(), 700);
+      }, wait);
+    };
+    finish();                                                     // fixed ~2s: don't wait for maps/YouTube to load
+  }
+
+}
 (() => {
   "use strict";
 
