@@ -739,3 +739,9 @@ h1 em, h2 em { font-weight: 700; }
 .follow-sec { background: linear-gradient(to bottom, var(--cream) 0, var(--cream) 45%, #e9dcea 70%, #6b4a7c 88%, var(--ink-900) 100%);
   padding-bottom: clamp(9rem, 16vw, 13rem); }
 .footer { border-top: 0; }
+
+/* One colour per heading / name: the highlighted word keeps its italic style but uses the same colour */
+h1 em, h2 em, .hero h1 em, .shimmer { color: inherit; background: none; -webkit-text-fill-color: currentColor; animation: none; }
+.brand b { color: inherit; }
+/* Highlighted heading words: no italic either – plain, same as the rest of the heading */
+h1 em, h2 em, .hero h1 em, .shimmer { font-style: normal; }
