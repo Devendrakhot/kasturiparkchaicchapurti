@@ -128,8 +128,8 @@
   "22 & 23 January 2026": "22 आणि 23 जानेवारी 2026",
   "Icchapurti": "इच्छापूर्ती",
   "Maghi Ganesh Utsav 2026 poster": "माघी गणेश उत्सव 2026 पोस्टर",
-  "Kasturi Parkcha Icchapurti | Maghi Ganeshotsav 2027 · Bhayandar East": "कस्तुरी पार्कचा इच्छापूर्ती | माघी गणेशोत्सव 2027 · भाईंदर पूर्व",
-  "Aarti Live | Kasturi Park Maghi Ganeshotsav 2027": "आरती लाईव्ह | कस्तुरी पार्क माघी गणेशोत्सव 2027"
+  "Kasturi Parkcha Icchapurti | Maghi Ganpati 2027, Bhayandar East": "कस्तुरी पार्कचा इच्छापूर्ती | माघी गणेशोत्सव 2027, भाईंदर पूर्व | Kasturi Parkcha Icchapurti",
+  "Live Aarti | Kasturi Parkcha Icchapurti, Maghi Ganpati 2027": "लाईव्ह आरती | कस्तुरी पार्कचा इच्छापूर्ती, माघी गणेशोत्सव 2027 | Kasturi Parkcha Icchapurti"
 };
 
   const SEL = "h1,h2,h3,p,li,figcaption,small,b,strong,span,a,dt,dd,blockquote,address,button,label";

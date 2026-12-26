@@ -26,6 +26,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Browsers keep CSS/JS for a while. A new ?v= on every deploy makes them fetch the new files.
+      - name: Refresh cached CSS/JS and sitemap date
+        run: |
+          V="${GITHUB_SHA::8}"
+          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+)\"#\1=\"\2?v=$V\"#g" index.html live.html
+          sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>$(date -u +%F)</lastmod>#" sitemap.xml
+          grep -q "css/style.css?v=$V" index.html
+          grep -q "css/style.css?v=$V" live.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
